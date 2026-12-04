@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Events</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Departmental Events</h1>
+      <p class="who"><a href="dashboard.html" class="back-link">&larr; Back to dashboard</a></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log out</button>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">Add an event</h2>
+      <form id="eventForm" style="display:grid;gap:12px;max-width:460px;">
+        <label for="department" style="font-weight:600;font-size:0.9rem;">Department</label>
+        <select id="department" required></select>
+
+        <label for="date" style="font-weight:600;font-size:0.9rem;">Date</label>
+        <input id="date" type="date" required />
+
+        <label for="shift" style="font-weight:600;font-size:0.9rem;">Shift</label>
+        <select id="shift" required>
+          <option value="08:00">8:00 AM bus</option>
+          <option value="10:00">10:00 AM bus</option>
+        </select>
+
+        <label for="note" style="font-weight:600;font-size:0.9rem;">Note (optional)</label>
+        <input id="note" placeholder="e.g. CSE departmental event" />
+
+        <button type="submit" id="addBtn">Add event</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">All events</h2>
+      <div id="list">Loading...</div>
+    </section>
+  </main>
+
+  <script type="module" src="events.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+﻿# dependencies
+node_modules/
+
+# env
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+
+# generated JS (frontend compiles .ts -> .js next to each file)
+frontend/**/*.js
+frontend/**/*.js.map
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

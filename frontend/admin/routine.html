@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Upload Class Routine</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Upload Class Routine</h1>
+      <p class="who"><a href="dashboard.html" class="back-link">&larr; Back to dashboard</a></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log out</button>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+      <form id="uploadForm" style="display:grid;gap:12px;max-width:460px;">
+        <label for="department" style="font-weight:600;font-size:0.9rem;">Department</label>
+        <select id="department" required></select>
+
+        <label for="file" style="font-weight:600;font-size:0.9rem;">Routine file (xlsx/csv)</label>
+        <input id="file" type="file" accept=".xlsx,.xls,.csv" required />
+
+        <button type="submit" id="uploadBtn">Upload routine</button>
+      </form>
+
+      <div id="result" style="margin-top:16px;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="routine.js"></script>
+</body>
+</html>

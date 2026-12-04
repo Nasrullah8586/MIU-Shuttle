@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Bus Plan</title>
+  <link rel="stylesheet" href="plan.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Bus Plan</h1>
+      <p class="who">Buses needed per route, per shift</p>
+    </div>
+    <a class="back-link" href="dashboard.html">&larr; Back to Dashboard</a>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <label for="datePicker" class="date-label">Pick a date</label>
+      <input type="date" id="datePicker" class="date-input" />
+      <p id="meta" class="meta"></p>
+    </section>
+
+    <p id="message" class="message"></p>
+
+    <section id="shifts" class="shifts"></section>
+
+    <section id="info" class="info"></section>
+  </main>
+
+  <script type="module" src="plan.js"></script>
+</body>
+</html>

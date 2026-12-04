@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Admin Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="login-box">
+    <h1>MIU Shuttle Admin</h1>
+    <p class="subtitle">Log in to manage the bus plan</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required />
+
+      <button type="submit" id="submitBtn">Log in</button>
+    </form>
+
+    <p id="message" class="message"></p>
+  </main>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

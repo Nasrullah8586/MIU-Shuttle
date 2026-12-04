@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Daily Bus Plan</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="logo-img" src="app-logo.png" alt="MIU Shuttle logo" />
+        <div>
+          <h1>MIU Shuttle</h1>
+          <p>Daily bus plan, route by route</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="picker">
+      <div class="picker-row">
+        <label for="datePicker" class="picker-label">Pick a date</label>
+        <input type="date" id="datePicker" class="date-input" />
+        <button type="button" id="todayBtn" class="today-btn">Today</button>
+      </div>
+      <div class="picker-meta">
+        <span id="dayName" class="day-name"></span>
+        <span id="todayTag" class="today-tag" hidden>Today</span>
+      </div>
+    </section>
+
+    <p id="message" class="message"></p>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon">📅</div>
+      <h2>No schedule for this day</h2>
+      <p>There are no classes, exams, or events scheduled. Try another date.</p>
+      <button type="button" id="backToToday" class="empty-btn">Go to Today</button>
+    </section>
+
+    <section id="shifts" class="shifts"></section>
+
+    <section id="info" class="info"></section>
+  </main>
+
+  <footer class="footer">
+    <p>MIU Shuttle &mdash; student view</p>
+    <a class="admin-link" href="admin/login.html">Admin login</a>
+  </footer>
+
+  <script type="module" src="home.js"></script>
+</body>
+</html>
+
+

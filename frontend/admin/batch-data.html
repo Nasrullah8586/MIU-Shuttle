@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Batch Data</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Batch Data (Dept / Batch / Route)</h1>
+      <p class="who"><a href="dashboard.html" class="back-link">&larr; Back to dashboard</a></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log out</button>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">Pick a department and batch</h2>
+      <form id="pickForm" style="display:grid;gap:12px;max-width:460px;">
+        <label for="department" style="font-weight:600;font-size:0.9rem;">Department</label>
+        <select id="department"></select>
+
+        <label for="batch" style="font-weight:600;font-size:0.9rem;">Batch</label>
+        <select id="batch"></select>
+
+        <button type="submit" id="loadBtn">Load routes</button>
+      </form>
+    </section>
+
+    <section class="panel" id="routesPanel" hidden>
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">Students per route</h2>
+      <div id="routesList"></div>
+      <button id="saveBtn" style="margin-top:14px;padding:11px 18px;border:none;border-radius:10px;background:#0f7a4a;color:#fff;font-weight:600;cursor:pointer;">Save batch data</button>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">Saved entries</h2>
+      <div id="savedList">Loading...</div>
+    </section>
+  </main>
+
+  <script type="module" src="batch-data.js"></script>
+</body>
+</html>

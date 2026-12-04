@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Manage Routes</title>
+  <link rel="stylesheet" href="routes.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Manage Routes</h1>
+      <p class="who">Add or remove bus routes</p>
+    </div>
+    <a class="back-link" href="dashboard.html">&larr; Back to Dashboard</a>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+      <h2>Add New Route</h2>
+      <form id="addForm" class="form">
+        <label>Route name
+          <input type="text" id="name" required autocomplete="off" placeholder="e.g. Mirpur" />
+        </label>
+        <label>Bus capacity
+          <input type="number" id="capacity" min="1" step="1" value="40" required />
+        </label>
+        <button type="submit" id="addBtn">Add Route</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Current Routes</h2>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="routes.js"></script>
+</body>
+</html>

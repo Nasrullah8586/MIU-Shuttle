@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>MIU Shuttle Admin</h1>
+      <p id="who" class="who"></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log out</button>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message"></p>
+
+    <section class="cards">
+      <a class="card" href="departments.html">
+        <h2>Departments</h2>
+        <p>Add or remove departments.</p>
+      </a>
+      <a class="card" href="routine.html">
+        <h2>Upload Class Routine</h2>
+        <p>Upload the class routine (xlsx/csv).</p>
+      </a>
+      <a class="card" href="exams.html">
+        <h2>Upload Exam Routine</h2>
+        <p>Upload exam routines with date range.</p>
+      </a>
+      <a class="card" href="batch-data.html">
+        <h2>Batch Data</h2>
+        <p>Set students per route for each batch.</p>
+      </a>
+      <a class="card" href="routes.html">
+        <h2>Manage Routes</h2>
+        <p>Add or delete bus routes.</p>
+      </a>
+      <a class="card" href="plan.html">
+        <h2>View Bus Plan</h2>
+        <p>See buses needed per route, per shift.</p>
+      </a>
+      <a class="card admin-only" href="admins.html" hidden>
+        <h2>Manage Admins</h2>
+        <p>Add or remove normal admins (super admin only).</p>
+      </a>
+    </section>
+
+    <section id="panel" class="panel">
+      <p class="hint">Pick a section above to get started.</p>
+    </section>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
+
+
+

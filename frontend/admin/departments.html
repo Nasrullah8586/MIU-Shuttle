@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIU Shuttle - Departments</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Departments</h1>
+      <p class="who"><a href="dashboard.html" class="back-link">&larr; Back to dashboard</a></p>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Log out</button>
+  </header>
+
+  <main class="container">
+    <p id="message" class="message"></p>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">Add a department</h2>
+      <form id="addForm" style="display:grid;gap:10px;max-width:420px;">
+        <input id="name" placeholder="Full name (e.g. Computer Science & Engineering)" required />
+        <input id="code" placeholder="Short code (e.g. CSE)" required />
+        <button type="submit" id="addBtn">Add department</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 style="font-size:1.05rem;color:#0f7a4a;margin-bottom:12px;">All departments</h2>
+      <div id="list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="departments.js"></script>
+</body>
+</html>
