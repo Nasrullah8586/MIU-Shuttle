@@ -51,16 +51,6 @@ busesNeeded = ceil(students_on_route / busCapacity)
 - Frontend: Plain HTML + CSS + TypeScript (no framework)
 - Deployment: Render
 
-## Local Development
-
-git clone https://github.com/Nasrullah8586/MIU-Shuttle.git
-cd MIU-Shuttle/backend
-npm install
-npm run create-super-admin -- you@example.com yourpassword
-npm run dev
-
-Then open http://localhost:5000/
-
 ## Live Deployment
 
 - Live: https://miu-shuttle.onrender.com
