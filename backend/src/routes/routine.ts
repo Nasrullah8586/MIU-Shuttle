@@ -8,6 +8,33 @@ import { parseRoutine, findDepartmentName } from "../utils/routineParser";
 const router = Router();
 const upload = multer({ storage: multer.memoryStorage() });
 
+// list all departments that have a routine saved, with class counts
+router.get("/", async (_req, res) => {
+  const items = await Routine.aggregate([
+    { $group: { _id: "$department", totalClasses: { $sum: 1 } } },
+    {
+      $lookup: {
+        from: "departments",
+        localField: "_id",
+        foreignField: "_id",
+        as: "department",
+      },
+    },
+    { $unwind: "$department" },
+    {
+      $project: {
+        _id: 0,
+        departmentId: "$_id",
+        code: "$department.code",
+        name: "$department.name",
+        totalClasses: 1,
+      },
+    },
+    { $sort: { code: 1 } },
+  ]);
+  res.json(items);
+});
+
 // get batches of a department (from its class routine)
 router.get("/batches", async (req, res) => {
   const departmentId = String(req.query.department ?? "").trim();
@@ -83,5 +110,18 @@ router.post("/upload", upload.single("file"), async (req, res) => {
   }
 });
 
+// delete all class routines for a department
+router.delete("/:departmentId", async (req, res) => {
+  try {
+    const departmentId = String(req.params.departmentId).trim();
+    const result = await Routine.deleteMany({ department: departmentId });
+    res.json({ message: "Routine deleted", deleted: result.deletedCount ?? 0 });
+  } catch {
+    res.status(400).json({ message: "Could not delete the routine" });
+  }
+});
+
 export default router;
+
+
 

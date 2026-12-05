@@ -19,6 +19,7 @@
     <p id="message" class="message"></p>
 
     <section class="panel">
+      <h2 style="margin-top:0;">Upload a routine</h2>
       <form id="uploadForm" style="display:grid;gap:12px;max-width:460px;">
         <label for="department" style="font-weight:600;font-size:0.9rem;">Department</label>
         <select id="department" required></select>
@@ -30,6 +31,14 @@
       </form>
 
       <div id="result" style="margin-top:16px;"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;">Saved routines</h2>
+      <p style="font-size:0.85rem;color:#6b7280;margin:0 0 12px;">
+        Each department has one active routine. Uploading a new file replaces the old one.
+      </p>
+      <div id="routineList">Loading...</div>
     </section>
   </main>
 
