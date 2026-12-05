@@ -11,6 +11,18 @@ const emailEl = document.getElementById("email") as HTMLInputElement;
 const passwordEl = document.getElementById("password") as HTMLInputElement;
 const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement;
 const messageEl = document.getElementById("message") as HTMLElement;
+const togglePassBtn = document.getElementById("togglePass") as HTMLButtonElement;
+const eyeOpen = document.getElementById("eyeOpen") as unknown as SVGElement;
+const eyeClosed = document.getElementById("eyeClosed") as unknown as SVGElement;
+
+togglePassBtn.addEventListener("click", () => {
+  const showing = passwordEl.type === "text";
+  passwordEl.type = showing ? "password" : "text";
+  eyeOpen.toggleAttribute("hidden", !showing);
+  eyeClosed.toggleAttribute("hidden", showing);
+  togglePassBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+  togglePassBtn.setAttribute("title", showing ? "Show password" : "Hide password");
+});
 
 function showMessage(text: string, success = false): void {
   messageEl.textContent = text;

@@ -78,3 +78,45 @@ button:disabled { background: #8bb6a2; cursor: not-allowed; }
   min-height: 1.2em;
 }
 .message.success { color: #0f7a4a; }
+
+.password-wrap {
+  position: relative;
+  display: block;
+}
+.password-wrap input {
+  padding-right: 44px;
+}
+.eye-btn {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 32px !important;
+  margin-top: 0 !important;
+}
+.eye-btn:hover { background: #eef1f4; color: #1f2933; }
+.eye-btn:focus { outline: none; box-shadow: 0 0 0 2px rgba(15,122,74,0.25); }
+svg[hidden] { display: none !important; }
+
+.back-home {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: #0f7a4a;
+  text-decoration: none;
+  font-weight: 500;
+}
+.back-home:hover { text-decoration: underline; }
