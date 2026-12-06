@@ -83,6 +83,16 @@ router.post("/upload", upload.single("file"), async (req, res) => {
       mismatch = !(a === b || a.includes(b) || b.includes(a));
     }
 
+    // STOP if department mismatch
+    if (mismatch) {
+      res.status(400).json({
+        message: `Department mismatch: You selected ${department.code} but the file says "${fileDeptName}". Please select the correct department and try again.`,
+        mismatch: true,
+        fileDepartment: fileDeptName,
+      });
+      return;
+    }
+
     const classes = parseRoutine(rows);
     if (classes.length === 0) {
       res.status(400).json({ message: "No classes found in the routine" });
@@ -122,6 +132,7 @@ router.delete("/:departmentId", async (req, res) => {
 });
 
 export default router;
+
 
 
 
