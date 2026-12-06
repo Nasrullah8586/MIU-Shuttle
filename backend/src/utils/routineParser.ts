@@ -10,33 +10,65 @@ export interface ParsedClass {
   teacher: string;
 }
 
-const BATCH_RE = /^\d{2}[MF]?$/;
-
-// a cell like "(65+64)/CSE4133/JF" or "69/MTH/2105/MRI"
+// Universal batch extractor
 export function parseCell(cell: string) {
-  const parts = cell.split("/").map((p) => p.trim());
-  if (parts.length < 3) return null;
+  if (!cell || cell.toUpperCase().includes("MEETING") || cell.toUpperCase().includes("BREAK")) {
+    return null;
+  }
 
-  const batchPart = parts[0].replace(/[()\s]/g, "").toUpperCase();
-  const batches = batchPart.split("+");
-  if (!batches.every((b) => BATCH_RE.test(b))) return null;
+  const batchRegex = /\b(\d{2}[MF]?[AB]?)\b/gi;
+  const matches = cell.match(batchRegex) || [];
+  
+  const batches = [...new Set(
+    matches
+      .map(b => b.toUpperCase().replace(/[()]/g, ""))
+      .filter(b => {
+        const num = parseInt(b);
+        return num >= 10 && num <= 99;
+      })
+  )];
 
-  const teacher = parts[parts.length - 1].replace(/\s/g, "").toUpperCase();
-  const course = parts
-    .slice(1, -1)
-    .join("")
-    .replace(/\s/g, "")
-    .toUpperCase();
+  if (batches.length === 0) return null;
+
+  let course = "UNKNOWN";
+  let teacher = "UNKNOWN";
+  
+  const slashParts = cell.split("/").map(p => p.trim()).filter(Boolean);
+  if (slashParts.length >= 2) {
+    if (/^[()\d+MFAB\s]+$/i.test(slashParts[0])) {
+      course = slashParts[1] || "UNKNOWN";
+      teacher = slashParts[2] || slashParts[1] || "UNKNOWN";
+    } else {
+      course = slashParts[0].split(":")[0] || "UNKNOWN";
+      teacher = slashParts[slashParts.length - 1] || "UNKNOWN";
+    }
+  } else {
+    const colonParts = cell.split(":").map(p => p.trim());
+    if (colonParts.length > 1) {
+      course = colonParts[0].replace(batchRegex, "").trim() || "UNKNOWN";
+      teacher = colonParts[1].split(" ").pop() || "UNKNOWN";
+    } else {
+      const words = cell.split(/[\s\-]+/);
+      if (words.length > 1) {
+        course = words[0] + (words[1] ? "-" + words[1] : "");
+        teacher = words[words.length - 1] || "UNKNOWN";
+      }
+    }
+  }
+
+  course = course.replace(batchRegex, "").replace(/[()\s]/g, "").toUpperCase();
+  teacher = teacher.replace(/[()\s]/g, "").toUpperCase();
+
+  if (!course || course === "UNKNOWN") course = "CLASS";
 
   return { batches, course, teacher };
 }
 
-// look for a line like "Department of Computer Science & Engineering"
 export function findDepartmentName(rows: string[][]): string | null {
   for (const row of rows) {
     for (const cell of row) {
       const text = String(cell ?? "").trim();
-      const match = text.match(/Department of\s+(.+)/i);
+      const match = text.match(/Department of\s+([A-Za-z\s&]+)/i);
       if (match) return match[1].trim();
     }
   }
@@ -49,7 +81,6 @@ export function parseRoutine(rows: string[][]): ParsedClass[] {
   let currentDay = "";
 
   for (const row of rows) {
-    // find the header row (Day | Room | 9:00-10:00 ...)
     if (dayCol === -1) {
       const idx = row.findIndex(
         (c) => String(c ?? "").trim().toUpperCase() === "DAY"
@@ -61,19 +92,29 @@ export function parseRoutine(rows: string[][]): ParsedClass[] {
     const dayCell = String(row[dayCol] ?? "").trim().toUpperCase();
     const room = String(row[dayCol + 1] ?? "").trim();
 
-    if (/^\.+$/.test(room)) break; // footer starts here, stop
-    if (DAYS.includes(dayCell)) currentDay = dayCell;
-    if (!currentDay || !room) continue;
+    if (/^\.+$/.test(room)) break;
+    
+    if (DAYS.includes(dayCell)) {
+      currentDay = dayCell;
+    }
+    
+    if (!currentDay) continue;
 
     for (let slot = 0; slot < SLOT_START_HOURS.length; slot++) {
       const cell = String(row[dayCol + 2 + slot] ?? "").trim();
       if (!cell) continue;
 
       const parsed = parseCell(cell);
-      if (parsed) result.push({ day: currentDay, slot, room, ...parsed });
+      if (parsed) {
+        result.push({ 
+          day: currentDay, 
+          slot, 
+          room: room || "Unknown Room", 
+          ...parsed 
+        });
+      }
     }
   }
 
   return result;
 }
-
