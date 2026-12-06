@@ -10,58 +10,84 @@ export interface ParsedClass {
   teacher: string;
 }
 
-// Universal batch extractor
-export function parseCell(cell: string) {
-  if (!cell || cell.toUpperCase().includes("MEETING") || cell.toUpperCase().includes("BREAK")) {
-    return null;
-  }
+export function parseCell(
+  cell: string,
+  minB: number,
+  maxB: number
+): { batches: string[]; course: string; teacher: string } | null {
+  const text = (cell ?? "").trim();
+  if (!text) return null;
 
-  const batchRegex = /\b(\d{2}[MF]?[AB]?)\b/gi;
-  const matches = cell.match(batchRegex) || [];
+  const upper = text.toUpperCase();
+  if (upper.includes("MEETING") || upper.includes("BREAK")) return null;
+
+  const batches: string[] = [];
+
+  // 1. Check for combined batches with '+' (e.g., "43+44" or "43+44BPM")
+  const plusMatch = text.match(/(\d{2})\s*\+\s*(\d{2})/);
+  if (plusMatch) {
+    const b1 = parseInt(plusMatch[1], 10);
+    const b2 = parseInt(plusMatch[2], 10);
+    if (b1 >= minB && b1 <= maxB) batches.push(plusMatch[1]);
+    if (b2 >= minB && b2 <= maxB) batches.push(plusMatch[2]);
+  } 
   
-  const batches = [...new Set(
-    matches
-      .map(b => b.toUpperCase().replace(/[()]/g, ""))
-      .filter(b => {
-        const num = parseInt(b);
-        return num >= 10 && num <= 99;
-      })
-  )];
+  // 2. If no '+', find single 2-digit numbers
+  if (batches.length === 0) {
+    const digitRuns = /\d+/g;
+    let m: RegExpExecArray | null;
 
-  if (batches.length === 0) return null;
+    while ((m = digitRuns.exec(text)) !== null) {
+      const digits = m[0];
+      const start = m.index;
+      const end = start + digits.length;
 
-  let course = "UNKNOWN";
-  let teacher = "UNKNOWN";
-  
-  const slashParts = cell.split("/").map(p => p.trim()).filter(Boolean);
-  if (slashParts.length >= 2) {
-    if (/^[()\d+MFAB\s]+$/i.test(slashParts[0])) {
-      course = slashParts[1] || "UNKNOWN";
-      teacher = slashParts[2] || slashParts[1] || "UNKNOWN";
-    } else {
-      course = slashParts[0].split(":")[0] || "UNKNOWN";
-      teacher = slashParts[slashParts.length - 1] || "UNKNOWN";
-    }
-  } else {
-    const colonParts = cell.split(":").map(p => p.trim());
-    if (colonParts.length > 1) {
-      course = colonParts[0].replace(batchRegex, "").trim() || "UNKNOWN";
-      teacher = colonParts[1].split(" ").pop() || "UNKNOWN";
-    } else {
-      const words = cell.split(/[\s\-]+/);
-      if (words.length > 1) {
-        course = words[0] + (words[1] ? "-" + words[1] : "");
-        teacher = words[words.length - 1] || "UNKNOWN";
+      // Only exactly 2 digits
+      if (digits.length !== 2) continue;
+
+      const after = text[end] ?? "";
+      const before = text[start - 1] ?? "";
+
+      // Ignore times and dates
+      if (after === ":" || after === "-" || before === ":" || before === "-") continue;
+
+      // Check for M/F
+      let suffix = "";
+      if (/[MFmf]/.test(after) && !/[A-Za-z]/.test(text[end + 1] ?? "")) {
+        suffix = after.toUpperCase();
+      }
+
+      const num = parseInt(digits, 10);
+      if (num >= minB && num <= maxB) {
+        batches.push(digits + suffix);
       }
     }
   }
 
-  course = course.replace(batchRegex, "").replace(/[()\s]/g, "").toUpperCase();
-  teacher = teacher.replace(/[()\s]/g, "").toUpperCase();
+  const uniqueBatches = [...new Set(batches)];
+  if (uniqueBatches.length === 0) return null;
 
-  if (!course || course === "UNKNOWN") course = "CLASS";
+  // 3. Extract course
+  let course = "UNKNOWN";
+  let courseLetters = "";
+  const courseMatch = text.match(/(?<![A-Za-z])([A-Za-z]{2,5})[\s/-]?(\d{3,4})(?!\d)/);
+  if (courseMatch) {
+    courseLetters = courseMatch[1].toUpperCase();
+    course = courseMatch[0].replace(/[\s/]/g, "").toUpperCase();
+  }
 
-  return { batches, course, teacher };
+  // 4. Extract teacher
+  let teacher = "UNKNOWN";
+  const words = text.split(/[\s/:()+,]+/).filter(Boolean);
+  for (let i = words.length - 1; i >= 0; i--) {
+    const w = words[i].toUpperCase();
+    if (/^[A-Z]{2,4}$/.test(w) && w !== courseLetters && w !== "M" && w !== "F") {
+      teacher = w;
+      break;
+    }
+  }
+
+  return { batches: uniqueBatches, course, teacher };
 }
 
 export function findDepartmentName(rows: string[][]): string | null {
@@ -75,7 +101,11 @@ export function findDepartmentName(rows: string[][]): string | null {
   return null;
 }
 
-export function parseRoutine(rows: string[][]): ParsedClass[] {
+export function parseRoutine(
+  rows: string[][],
+  minB: number = 10,
+  maxB: number = 99
+): ParsedClass[] {
   const result: ParsedClass[] = [];
   let dayCol = -1;
   let currentDay = "";
@@ -88,33 +118,20 @@ export function parseRoutine(rows: string[][]): ParsedClass[] {
       if (idx !== -1) dayCol = idx;
       continue;
     }
-
     const dayCell = String(row[dayCol] ?? "").trim().toUpperCase();
     const room = String(row[dayCol + 1] ?? "").trim();
-
     if (/^\.+$/.test(room)) break;
-    
-    if (DAYS.includes(dayCell)) {
-      currentDay = dayCell;
-    }
-    
+    if (DAYS.includes(dayCell)) currentDay = dayCell;
     if (!currentDay) continue;
 
     for (let slot = 0; slot < SLOT_START_HOURS.length; slot++) {
       const cell = String(row[dayCol + 2 + slot] ?? "").trim();
       if (!cell) continue;
-
-      const parsed = parseCell(cell);
+      const parsed = parseCell(cell, minB, maxB);
       if (parsed) {
-        result.push({ 
-          day: currentDay, 
-          slot, 
-          room: room || "Unknown Room", 
-          ...parsed 
-        });
+        result.push({ day: currentDay, slot, room: room || "Unknown Room", ...parsed });
       }
     }
   }
-
   return result;
 }
